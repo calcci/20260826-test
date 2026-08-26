@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>베어링 비교 및 선정 학습 시뮬레이터</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for modern UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-white/10 rounded-lg">
+                    <i data-lucide="settings" class="w-8 h-8 text-blue-200 animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">베어링 특성 비교 & 선정 학습 가이드</h1>
+                    <p class="text-sm text-blue-100 mt-1">깊은홈 볼베어링 vs 테이퍼롤러베어링</p>
+                </div>
+            </div>
+            <div class="bg-blue-600/30 border border-blue-400/30 rounded-full px-4 py-1.5 text-xs font-semibold flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                기계설계 교육용 웹 앱
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        
+        <!-- Section 1: Introduction & Dashboard -->
+        <section class="space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="layout-dashboard" class="text-blue-600"></i>
+                    1. 메인 비교 대시보드
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">두 베어링의 기하학적 구조, 접촉 방식 및 하중 지지 성능을 비교합니다.</p>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Deep Groove Ball Bearing Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-blue-50 border-b border-blue-100 p-5 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">가장 대중적인 베어링</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-0.5">깊은홈 볼베어링 (Deep Groove Ball Bearing)</h3>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-full font-medium">볼 베어링</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg">
+                            <div class="w-16 h-16 bg-white border border-slate-200 rounded-md flex items-center justify-center p-2 shrink-0">
+                                <!-- Bearing SVG Icon Simplified -->
+                                <svg class="w-full h-full text-blue-500" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
+                                    <circle cx="50" cy="50" r="40" />
+                                    <circle cx="50" cy="50" r="24" />
+                                    <circle cx="50" cy="20" r="8" fill="currentColor" />
+                                    <circle cx="50" cy="80" r="8" fill="currentColor" />
+                                    <circle cx="20" cy="50" r="8" fill="currentColor" />
+                                    <circle cx="80" cy="50" r="8" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-700">구조적 특징</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">내륜과 외륜의 궤도 홈이 깊은 원호로 되어 있어, 볼이 궤도와 접촉하며 회전합니다.</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">접촉 형태:</span>
+                                    <span class="text-slate-600">점접촉 (Point Contact) - 마찰이 적어 고속 회전에 유리</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">하중 지지 능력:</span>
+                                    <span class="text-slate-600">주로 레이디얼 하중을 지지하며, 양방향의 적당한 축방향 하중도 동시에 지지 가능</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">한계 속도:</span>
+                                    <span class="text-slate-600">매우 높음 (마찰 토크가 낮아 고속 모터, 가전제품 등에 최적)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tapered Roller Bearing Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-amber-50 border-b border-amber-100 p-5 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">강력한 복합하중 지지</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-0.5">테이퍼롤러베어링 (Tapered Roller Bearing)</h3>
+                        </div>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-medium">롤러 베어링</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg">
+                            <div class="w-16 h-16 bg-white border border-slate-200 rounded-md flex items-center justify-center p-2 shrink-0">
+                                <!-- Tapered Roller Bearing SVG Icon Simplified -->
+                                <svg class="w-full h-full text-amber-600" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
+                                    <path d="M15,20 L85,20 L80,35 L20,35 Z" fill="none" />
+                                    <path d="M15,80 L85,80 L80,65 L20,65 Z" fill="none" />
+                                    <rect x="25" y="42" width="50" height="16" rx="2" />
+                                    <!-- Angled Roller representation -->
+                                    <line x1="28" y1="23" x2="33" y2="32" stroke-width="8" stroke-linecap="round" />
+                                    <line x1="50" y1="23" x2="50" y2="32" stroke-width="8" stroke-linecap="round" />
+                                    <line x1="72" y1="23" x2="67" y2="32" stroke-width="8" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-slate-700">구조적 특징</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">내륜, 외륜의 궤도면 및 롤러 원추각의 꼭짓점이 베어링 중심선상의 한 점에서 만나도록 설계됨.</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">접촉 형태:</span>
+                                    <span class="text-slate-600">선접촉 (Line Contact) - 접촉 면적이 넓어 고하중 지지에 매우 유리</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">하중 지지 능력:</span>
+                                    <span class="text-slate-600">크고 무거운 레이디얼 하중 및 한 방향의 큰 축방향(스러스트) 하중을 동시에 지지</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-semibold">한계 속도:</span>
+                                    <span class="text-slate-600">보통 (볼베어링에 비해 접촉면 마찰이 커서 발열 및 속도 제한이 있음)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                    <h3 class="font-bold text-slate-800 text-base">베어링 주요 파라미터 요약 비교표</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-600 uppercase text-xs font-semibold border-b border-slate-200">
+                                <th class="p-4">구분 특징</th>
+                                <th class="p-4">깊은홈 볼베어링</th>
+                                <th class="p-4">테이퍼롤러베어링</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">전동체 형태</td>
+                                <td class="p-4">구 (Ball)</td>
+                                <td class="p-4">원추형 롤러 (Tapered Roller)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">접촉 기하학</td>
+                                <td class="p-4">점접촉 (Point Contact)</td>
+                                <td class="p-4">선접촉 (Line Contact)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">하중 수용 한도 (부하 용량)</td>
+                                <td class="p-4 text-blue-600 font-medium">보통 ~ 낮음</td>
+                                <td class="p-4 text-amber-600 font-medium font-semibold">매우 높음 (고하중 적합)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">축방향 하중(스러스트) 지지 능력</td>
+                                <td class="p-4">보통 (레이디얼의 약 10~30% 수준)</td>
+                                <td class="p-4 text-emerald-600 font-semibold">매우 높음 (단, 단열의 경우 한 방향만 지원)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">허용 회전 속도 (RPM 한계)</td>
+                                <td class="p-4 text-emerald-600 font-semibold">매우 우수 (고속 회전에 탁월)</td>
+                                <td class="p-4 text-slate-500">보통 (접촉면의 미끄럼 마찰 및 발열로 한계 존재)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">허용 정렬 오차 (Misalignment)</td>
+                                <td class="p-4">매우 작음 (약 0.0017~0.003 rad)</td>
+                                <td class="p-4">극히 작음 (강성이 매우 높고 오차에 대단히 취약함)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold bg-slate-50/50">주요 적용 사례</td>
+                                <td class="p-4">전동 모터, 팬, 펌프, 정밀 소형 장치 등</td>
+                                <td class="p-4">자동차 차축, 감속기 기어 샤프트, 중장비 회전부 등</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Simulator -->
+        <section id="simulator" class="space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="calculator" class="text-indigo-600"></i>
+                    2. 조건별 베어링 선정 시뮬레이터
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">작동 환경의 설계 조건을 직접 대입하여 최적의 베어링 유형을 찾아보세요.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Inputs Column (1/3) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5 lg:col-span-1">
+                    <h3 class="font-bold text-slate-800 text-lg border-b pb-3">설계 조건 입력</h3>
+                    
+                    <!-- Radial Load Input -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700 flex justify-between">
+                            <span>레이디얼 하중 (Radial Load, Fr)</span>
+                            <span class="text-blue-600 font-mono" id="radial-val">500 N</span>
+                        </label>
+                        <input type="range" id="input-radial" min="100" max="15000" step="100" value="500"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>100 N (가벼움)</span>
+                            <span>15,000 N (무거움)</span>
+                        </div>
+                    </div>
+
+                    <!-- Axial Load Input -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700 flex justify-between">
+                            <span>축방향 하중 (Axial/Thrust Load, Fa)</span>
+                            <span class="text-indigo-600 font-mono" id="axial-val">0 N</span>
+                        </label>
+                        <input type="range" id="input-axial" min="0" max="8000" step="50" value="0"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>0 N (없음)</span>
+                            <span>8,000 N (큼)</span>
+                        </div>
+                    </div>
+
+                    <!-- Rotation Speed Input -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700 flex justify-between">
+                            <span>회전 속도 (Rotation Speed)</span>
+                            <span class="text-emerald-600 font-mono" id="speed-val">1,200 RPM</span>
+                        </label>
+                        <input type="range" id="input-speed" min="100" max="10000" step="100" value="1200"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <div class="flex justify-between text-xs text-slate-400 font-mono">
+                            <span>100 RPM</span>
+                            <span>10,000 RPM (고속)</span>
+                        </div>
+                    </div>
+
+                    <!-- Preset Buttons -->
+                    <div class="pt-2">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">프리셋 환경 불러오기</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="applyPreset(1500, 200, 3600)" class="px-3 py-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium rounded-lg text-slate-600 transition-colors text-left font-sans">
+                                🔌 고속 소형 모터
+                            </button>
+                            <button onclick="applyPreset(8000, 3000, 800)" class="px-3 py-1.5 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-xs font-medium rounded-lg text-slate-600 transition-colors text-left font-sans">
+                                🚗 자동차 차륜 허브
+                            </button>
+                            <button onclick="applyPreset(12000, 0, 1500)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-medium rounded-lg text-slate-600 transition-colors text-left font-sans">
+                                ⚙️ 중하중 기어 풀리
+                            </button>
+                            <button onclick="applyPreset(300, 20, 8000)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-medium rounded-lg text-slate-600 transition-colors text-left font-sans">
+                                🚁 초고속 소형 드론
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Recommendation Display (2/3) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg border-b pb-3 mb-5">시뮬레이션 분석 결과</h3>
+                        
+                        <!-- Recommendation Banner -->
+                        <div id="recommendation-box" class="p-5 rounded-xl flex items-start gap-4 transition-colors">
+                            <div id="rec-icon-wrapper" class="p-3 bg-white rounded-xl shadow-sm text-lg shrink-0">
+                                ⚙️
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">추천 베어링 유형</span>
+                                <h4 id="rec-title" class="text-xl font-bold text-slate-900">로딩 중...</h4>
+                                <p id="rec-summary" class="text-sm text-slate-600 mt-1"></p>
+                            </div>
+                        </div>
+
+                        <!-- Technical Metrics Comparison -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="block text-xs font-medium text-slate-400">하중 비율 (Fa / Fr)</span>
+                                <span id="load-ratio-display" class="block text-lg font-bold text-slate-700 font-mono mt-1">0.00</span>
+                                <p id="load-ratio-desc" class="text-[11px] text-slate-500 mt-0.5">레이디얼 하중만 존재</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="block text-xs font-medium text-slate-400">요구 속도 영역</span>
+                                <span id="speed-zone-display" class="block text-lg font-bold text-slate-700 mt-1">저속</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">마찰 손실 및 발열 안정성</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 col-span-2 md:col-span-1">
+                                <span class="block text-xs font-medium text-slate-400">부하 강도 등급</span>
+                                <span id="load-strength-display" class="block text-lg font-bold text-slate-700 mt-1">일반 하중</span>
+                                <p class="text-[11px] text-slate-500 mt-0.5">필요 접촉 면적 지수 기준</p>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Feedback -->
+                        <div class="mt-6 space-y-3">
+                            <h4 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="info" class="w-4 h-4 text-blue-500"></i>
+                                엔지니어링 분석 피드백
+                            </h4>
+                            <div id="detailed-feedback" class="text-sm text-slate-600 bg-blue-50/40 p-4 rounded-xl border border-blue-100/50 space-y-2 leading-relaxed">
+                                <!-- Dynamics feedback injection -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                        <span>* 해당 시뮬레이터는 기본 역학 계산에 기반한 권장 가이드라인입니다. 실제 설계 시엔 윤활 및 설계 수명(L10) 계산이 필수적입니다.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Mini Quiz -->
+        <section id="quiz" class="space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="help-circle" class="text-emerald-600"></i>
+                    3. 학습 성취도 확인 미니 퀴즈
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">퀴즈를 통해 학습한 내용을 확인하고 핵심 엔지니어링 역량을 점검해보세요.</p>
+            </div>
+
+            <!-- Quiz Layout Grid -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Quiz Cards Container (2/3) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Quiz Card -->
+                    <div id="quiz-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 min-h-[300px] flex flex-col justify-between">
+                        <div>
+                            <!-- Header progress -->
+                            <div class="flex justify-between items-center text-xs text-slate-400 mb-4 font-mono">
+                                <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">QUESTION <span id="quiz-current">1</span>/3</span>
+                                <span>정답률: <span id="quiz-correct-count">0</span> / 3</span>
+                            </div>
+
+                            <!-- Question title -->
+                            <h3 id="quiz-question-title" class="text-base sm:text-lg font-bold text-slate-900 mb-6 leading-snug">
+                                로딩 중...
+                            </h3>
+
+                            <!-- Choices -->
+                            <div id="quiz-choices" class="space-y-3">
+                                <!-- Choices loaded by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Feedback section (initially hidden) -->
+                        <div id="quiz-feedback-box" class="hidden mt-6 p-4 rounded-xl border leading-relaxed text-sm">
+                            <p class="font-bold flex items-center gap-1.5 mb-1 text-slate-900">
+                                <span id="quiz-result-indicator">정답입니다!</span>
+                            </p>
+                            <p id="quiz-explanation-text" class="text-slate-600"></p>
+                        </div>
+
+                        <!-- Bottom Navigation Buttons -->
+                        <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
+                            <span id="quiz-score-summary" class="text-sm font-semibold text-emerald-600"></span>
+                            <button id="btn-next-quiz" onclick="nextQuiz()" class="px-5 py-2 bg-blue-600 text-white font-medium rounded-xl text-sm hover:bg-blue-700 transition-colors flex items-center gap-1.5">
+                                <span>다음 문제</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard & Scoreboard (1/3) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg border-b pb-3 mb-4">학습 요약 피드백</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                                    ✓
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800">1: 점접촉 vs 선접촉</h4>
+                                    <p class="text-xs text-slate-500">마찰과 회전 제한에 미치는 물리적 영향</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                                    ✓
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800">2: 복합하중의 메커니즘</h4>
+                                    <p class="text-xs text-slate-500">레이디얼과 스러스트 하중의 복합 전달 경로</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
+                                    ✓
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800">3: 고속 회전 최적화</h4>
+                                    <p class="text-xs text-slate-500">운전 속도 요구조건에 부합하는 베어링 매칭</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 mt-6">
+                        <button onclick="resetQuiz()" class="w-full py-2 bg-slate-200 text-slate-700 font-medium rounded-lg text-sm hover:bg-slate-300 transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>처음부터 다시 풀기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="font-semibold text-slate-300">© 2026 기계공학 학습용 웹 어플리케이션 - 베어링 교육 시뮬레이터</p>
+            <p>본 웹 어플리케이션은 깊은홈 볼베어링과 테이퍼롤러베어링의 특성을 효과적으로 이해시키기 위해 고안되었습니다.</p>
+        </div>
+    </footer>
+
+    <!-- MathJax for nice LaTeX formatting -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            {
+                question: "점접촉(Point Contact) 구조를 가지며, 전동체 마찰이 적어 고속 회전 모터에 최적인 베어링은 무엇입니까?",
+                choices: [
+                    "테이퍼롤러베어링",
+                    "깊은홈 볼베어링",
+                    "원통롤러베어링",
+                    "스러스트 자동조심롤러베어링"
+                ],
+                correct: 1,
+                explanation: "깊은홈 볼베어링은 구(Ball) 모양의 전동체가 점접촉을 하기 때문에 롤러베어링에 비해 마찰 손실이 적어 고속 RPM 구현에 매우 탁월합니다."
+            },
+            {
+                question: "자동차의 바퀴(차륜 허브)나 무거운 감속기 기어 등과 같이 '큰 레이디얼 하중'과 '큰 축방향 하중'이 동시에 가해지는 장치에 가장 적합한 베어링은?",
+                choices: [
+                    "깊은홈 볼베어링",
+                    "스러스트 볼베어링",
+                    "테이퍼롤러베어링",
+                    "니들 롤러베어링"
+                ],
+                correct: 2,
+                explanation: "테이퍼롤러베어링은 테이퍼 모양의 롤러가 선접촉(Line Contact)을 하므로 부하 용량이 매우 크며, 내/외륜 및 전동체의 원추각 덕분에 큰 레이디얼 하중과 단방향 축방향 복합하중을 우수하게 지지합니다."
+            },
+            {
+                question: "베어링 선정 조건 중 축방향 하중 (Fa)과 레이디얼 하중 (Fr)의 비율 (Fa / Fr)이 매우 낮으며(예: 0.05), 분당 6,000 RPM의 매우 빠른 고속 운전이 요구될 때 가장 추천되는 선택은?",
+                choices: [
+                    "테이퍼롤러베어링 (롤러 마찰열 최소화 설계)",
+                    "깊은홈 볼베어링 (저마찰, 고속 회전 강점)",
+                    "단열 스러스트 볼베어링 (고속 전용)",
+                    "테이퍼롤러베어링을 2개 마주 보게 설치(DB 배치)"
+                ],
+                correct: 1,
+                explanation: "축방향 하중 비율(Fa/Fr)이 아주 작고 고속 RPM이 필요할 때는, 선접촉 마찰열이 심한 테이퍼롤러베어링보다는 마찰 손실이 작고 가벼운 회전 운전이 가능한 깊은홈 볼베어링이 적합합니다."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let correctAnswersCount = 0;
+        let selectedChoiceIndex = null;
+
+        // Dom Elements
+        const inputRadial = document.getElementById('input-radial');
+        const inputAxial = document.getElementById('input-axial');
+        const inputSpeed = document.getElementById('input-speed');
+        
+        const radialVal = document.getElementById('radial-val');
+        const axialVal = document.getElementById('axial-val');
+        const speedVal = document.getElementById('speed-val');
+
+        // Initialize Icons
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            calculateRecommendation();
+            loadQuiz();
+        });
+
+        // Event listeners for inputs
+        inputRadial.addEventListener('input', (e) => {
+            radialVal.textContent = Number(e.target.value).toLocaleString() + ' N';
+            calculateRecommendation();
+        });
+
+        inputAxial.addEventListener('input', (e) => {
+            axialVal.textContent = Number(e.target.value).toLocaleString() + ' N';
+            calculateRecommendation();
+        });
+
+        inputSpeed.addEventListener('input', (e) => {
+            speedVal.textContent = Number(e.target.value).toLocaleString() + ' RPM';
+            calculateRecommendation();
+        });
+
+        // Apply Preset Function
+        function applyPreset(radial, axial, speed) {
+            inputRadial.value = radial;
+            inputAxial.value = axial;
+            inputSpeed.value = speed;
+
+            radialVal.textContent = radial.toLocaleString() + ' N';
+            axialVal.textContent = axial.toLocaleString() + ' N';
+            speedVal.textContent = speed.toLocaleString() + ' RPM';
+
+            calculateRecommendation();
+        }
+
+        // Bearing selection core logic
+        function calculateRecommendation() {
+            const radial = parseFloat(inputRadial.value);
+            const axial = parseFloat(inputAxial.value);
+            const speed = parseFloat(inputSpeed.value);
+
+            const ratio = radial > 0 ? (axial / radial) : 0;
+            
+            let recommended = "";
+            let summary = "";
+            let feedbackHTML = "";
+            let cardBgClass = "";
+            let iconText = "";
+            let speedZone = "";
+            let loadStrength = "";
+
+            // Determine zones
+            if (speed > 4000) {
+                speedZone = "고속 영역";
+            } else if (speed > 1500) {
+                speedZone = "중속 영역";
+            } else {
+                speedZone = "저속/중하중 영역";
+            }
+
+            if (radial > 7000) {
+                loadStrength = "고부하 하중";
+            } else if (radial > 2500) {
+                loadStrength = "중하중";
+            } else {
+                loadStrength = "경하중";
+            }
+
+            // Calculation and Logic
+            // Deep Groove Ball Bearing is generally suitable for low axial loads (ratio < 0.25)
+            // Tapered Roller Bearing is suitable for high axial/radial composite load (ratio >= 0.25) and heavier radial loads.
+            // But if speed is exceptionally high (e.g. speed > 5000 RPM), tapered roller bearings generate too much heat unless carefully lubricated.
+            
+            if (ratio >= 0.25 || (radial > 6000 && axial > 1000)) {
+                // Tapered Roller Bearing recommended
+                recommended = "테이퍼롤러베어링 (Tapered Roller Bearing)";
+                cardBgClass = "bg-amber-50 border-amber-200 text-amber-900";
+                iconText = "📐";
+                
+                if (speed > 3500) {
+                    summary = "복합 하중 지지 능력이 뛰어난 테이퍼롤러베어링을 추천하지만, 높은 속도 수준으로 인해 냉각 및 마찰열 대책이 필수적입니다.";
+                    feedbackHTML = `
+                        <p>💡 <strong>하중 비율 분석:</strong> 복합 하중 비율(Fa / Fr)이 <strong>${ratio.toFixed(2)}</strong>로 높은 수준입니다. 이러한 복합하중에는 선접촉 방식의 테이퍼롤러베어링이 적합합니다.</p>
+                        <p>⚠️ <strong>속도 주의 경고:</strong> 회전 속도 <strong>${speed.toLocaleString()} RPM</strong>은 테이퍼롤러베어링의 한계 속도 부근에 도달할 수 있어 순환 윤활이나 오일 스프레이 냉각 설계가 요구될 수 있습니다.</p>
+                        <p>🔧 <strong>정렬 중요성:</strong> 조립 시 축의 얼라인먼트(오정렬) 허용 범위가 극히 좁으므로 정밀 정렬 설계가 필요합니다.</p>
+                    `;
+                } else {
+                    summary = "큰 복합 하중 및 중하중을 완벽하게 지지할 수 있도록 테이퍼롤러베어링 적용이 가장 이상적입니다.";
+                    feedbackHTML = `
+                        <p>💡 <strong>하중 비율 분석:</strong> 스러스트 하중이 축에 상당히 유입되고 있는 조건(Fa / Fr = ${ratio.toFixed(2)})입니다. 강성이 뛰어나고 마찰이 덜 우려되는 이상적인 작동 조건입니다.</p>
+                        <p>📈 <strong>수명 측면:</strong> 선접촉으로 유효 접촉 면적이 넓어 롤러 간 하중 분산이 뛰어납니다. 따라서 급격한 수명 단축 문제를 미연에 방지할 수 있습니다.</p>
+                    `;
+                }
+            } else {
+                // Deep Groove Ball Bearing recommended
+                recommended = "깊은홈 볼베어링 (Deep Groove Ball Bearing)";
+                cardBgClass = "bg-blue-50 border-blue-200 text-blue-900";
+                iconText = "🔵";
+
+                if (speed > 5000) {
+                    summary = "매우 빠른 회전 속도와 가벼운 하중 구조에 최적인 깊은홈 볼베어링을 추천합니다.";
+                    feedbackHTML = `
+                        <p>💡 <strong>회전 특성 분석:</strong> 회전 속도 <strong>${speed.toLocaleString()} RPM</strong>의 고속 작동 조건에서는 점접촉을 유지하는 깊은홈 볼베어링이 발열 제어에 월등히 유리합니다.</p>
+                        <p>📈 <strong>하중 비율 분석:</strong> 축방향 하중 비율(Fa / Fr = ${ratio.toFixed(2)})이 비교적 양호하여, 일반적인 홈 설계만으로도 충분히 지지 가능합니다.</p>
+                        <p>🔧 <strong>유지보수 이점:</strong> 마찰 토크가 낮아 구동 동력 손실이 매우 적고 봉입 그리스타입을 채용해 밀봉성이 강하므로 장기간 유지보수 없이 운전하기 좋습니다.</p>
+                    `;
+                } else {
+                    summary = "일반적인 회전 속도와 범용적인 하중 분포에 따라, 설계 경제성과 효율이 극대화되는 깊은홈 볼베어링을 추천합니다.";
+                    feedbackHTML = `
+                        <p>💡 <strong>경제성 분석:</strong> 가장 표준화된 부품으로 단가가 저렴하여 대량 생산 설계 시 원가 절감 효과가 큽니다.</p>
+                        <p>📈 <strong>하중 성능 분석:</strong> 가해지는 레이디얼 하중 <strong>${radial.toLocaleString()} N</strong> 조건은 깊은홈 볼베어링으로 무리 없이 충분히 오랜 설계 수명을 달성할 수 있습니다.</p>
+                    `;
+                }
+            }
+
+            // Update UI elements
+            const recBox = document.getElementById('recommendation-box');
+            recBox.className = `p-5 rounded-xl flex items-start gap-4 transition-colors ${cardBgClass} border`;
+            
+            document.getElementById('rec-icon-wrapper').textContent = iconText;
+            document.getElementById('rec-title').textContent = recommended;
+            document.getElementById('rec-summary').textContent = summary;
+            
+            document.getElementById('load-ratio-display').textContent = ratio.toFixed(3);
+            document.getElementById('load-ratio-desc').textContent = axial === 0 ? "순수 레이디얼 하중" : `축방향 대비 레이디얼비`;
+            document.getElementById('speed-zone-display').textContent = speedZone;
+            document.getElementById('load-strength-display').textContent = loadStrength;
+            
+            const detailedFeedback = document.getElementById('detailed-feedback');
+            detailedFeedback.innerHTML = feedbackHTML;
+        }
+
+        // Quiz Logic Implementation
+        function loadQuiz() {
+            selectedChoiceIndex = null;
+            const currentQuiz = quizData[currentQuizIndex];
+            
+            // Set basic info
+            document.getElementById('quiz-current').textContent = currentQuizIndex + 1;
+            document.getElementById('quiz-question-title').textContent = currentQuiz.question;
+            
+            // Set choice list
+            const choicesContainer = document.getElementById('quiz-choices');
+            choicesContainer.innerHTML = '';
+            
+            currentQuiz.choices.forEach((choice, index) => {
+                const choiceBtn = document.createElement('button');
+                choiceBtn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 transition-all font-medium text-sm flex items-center justify-between";
+                choiceBtn.innerHTML = `
+                    <span>${choice}</span>
+                    <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-xs shrink-0 select-none"></span>
+                `;
+                choiceBtn.onclick = () => selectChoice(index);
+                choicesContainer.appendChild(choiceBtn);
+            });
+
+            // Hide feedback box & control button
+            document.getElementById('quiz-feedback-box').className = 'hidden mt-6 p-4 rounded-xl border leading-relaxed text-sm';
+            document.getElementById('btn-next-quiz').className = "hidden px-5 py-2 bg-blue-600 text-white font-medium rounded-xl text-sm hover:bg-blue-700 transition-colors flex items-center gap-1.5";
+            document.getElementById('quiz-score-summary').textContent = '';
+        }
+
+        function selectChoice(index) {
+            if (selectedChoiceIndex !== null) return; // Prevent multiple submits for same question
+
+            selectedChoiceIndex = index;
+            const currentQuiz = quizData[currentQuizIndex];
+            const choicesButtons = document.getElementById('quiz-choices').children;
+            const isCorrect = (index === currentQuiz.correct);
+
+            if (isCorrect) {
+                correctAnswersCount++;
+            }
+
+            // Update score counts
+            document.getElementById('quiz-correct-count').textContent = correctAnswersCount;
+
+            // Highlight choice styles
+            for (let i = 0; i < choicesButtons.length; i++) {
+                const btn = choicesButtons[i];
+                // Disable hover/clicking
+                btn.onclick = null;
+                btn.classList.remove('hover:border-blue-400', 'hover:bg-blue-50/30');
+
+                if (i === currentQuiz.correct) {
+                    // Correct Choice Highlight
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                    btn.querySelector('span:last-child').innerHTML = "✓";
+                    btn.querySelector('span:last-child').className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shrink-0 select-none";
+                } else if (i === index && !isCorrect) {
+                    // Wrong Choice Selected Highlight
+                    btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                    btn.querySelector('span:last-child').innerHTML = "✗";
+                    btn.querySelector('span:last-child').className = "w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs shrink-0 select-none";
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            }
+
+            // Display Feedback Box
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            const resultIndicator = document.getElementById('quiz-result-indicator');
+            const explanationText = document.getElementById('quiz-explanation-text');
+
+            if (isCorrect) {
+                feedbackBox.className = 'mt-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 leading-relaxed text-sm';
+                resultIndicator.textContent = "정답입니다!";
+                resultIndicator.className = "text-emerald-700 font-bold flex items-center gap-1.5";
+            } else {
+                feedbackBox.className = 'mt-6 p-4 rounded-xl border border-rose-200 bg-rose-50/50 leading-relaxed text-sm';
+                resultIndicator.textContent = "오답입니다. 다시 학습해보세요!";
+                resultIndicator.className = "text-rose-700 font-bold flex items-center gap-1.5";
+            }
+            explanationText.textContent = currentQuiz.explanation;
+
+            // Show Navigation
+            const nextBtn = document.getElementById('btn-next-quiz');
+            nextBtn.className = "px-5 py-2 bg-blue-600 text-white font-medium rounded-xl text-sm hover:bg-blue-700 transition-colors flex items-center gap-1.5";
+            
+            if (currentQuizIndex === quizData.length - 1) {
+                nextBtn.querySelector('span').textContent = '결과 확인';
+            } else {
+                nextBtn.querySelector('span').textContent = '다음 문제';
+            }
+        }
+
+        function nextQuiz() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuiz();
+            } else {
+                // Show final result
+                const container = document.getElementById('quiz-container');
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-4">
+                        <div class="inline-flex p-4 bg-emerald-50 rounded-full text-emerald-600 mb-2">
+                            <i data-lucide="award" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">학습 퀴즈 완료!</h3>
+                        <p class="text-slate-600">수고하셨습니다. 모든 베어링 학습 과정을 마쳤습니다.</p>
+                        <div class="text-3xl font-extrabold text-blue-600 font-mono py-4">
+                            총 3문제 중 \${correctAnswersCount}문제 정답!
+                        </div>
+                        <p class="text-xs text-slate-400">오른쪽 사이드바의 핵심 요약을 통해 부족한 개념을 복습해보세요.</p>
+                    </div>
+                    <div class="flex justify-center pt-4 border-t border-slate-100">
+                        <button onclick="resetQuiz()" class="px-6 py-2.5 bg-blue-600 text-white font-medium rounded-xl text-sm hover:bg-blue-700 transition-colors flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>다시 도전하기</span>
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+            }
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            correctAnswersCount = 0;
+            
+            // Restore container layout
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div>
+                    <div class="flex justify-between items-center text-xs text-slate-400 mb-4 font-mono">
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-semibold">QUESTION <span id="quiz-current">1</span>/3</span>
+                        <span>정답률: <span id="quiz-correct-count">0</span> / 3</span>
+                    </div>
+                    <h3 id="quiz-question-title" class="text-base sm:text-lg font-bold text-slate-900 mb-6 leading-snug">로딩 중...</h3>
+                    <div id="quiz-choices" class="space-y-3"></div>
+                </div>
+                <div id="quiz-feedback-box" class="hidden mt-6 p-4 rounded-xl border leading-relaxed text-sm">
+                    <p class="font-bold flex items-center gap-1.5 mb-1 text-slate-900">
+                        <span id="quiz-result-indicator">정답입니다!</span>
+                    </p>
+                    <p id="quiz-explanation-text" class="text-slate-600"></p>
+                </div>
+                <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100">
+                    <span id="quiz-score-summary" class="text-sm font-semibold text-emerald-600"></span>
+                    <button id="btn-next-quiz" onclick="nextQuiz()" class="px-5 py-2 bg-blue-600 text-white font-medium rounded-xl text-sm hover:bg-blue-700 transition-colors flex items-center gap-1.5">
+                        <span>다음 문제</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            
+            loadQuiz();
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
